@@ -12,11 +12,15 @@ def generate_random_string(chars=ALPHANUMERIC_CHARS, length=STRING_LENGTH):
 
 starting_year = 2000
 
-sector = 'med'
-title_default = 'Allievo ciclo unico 6 anni'
+titles_default = [
+    'Allievo Ord. I livello',
+    'Allievo Ord. II livello',
+    'Allievo ciclo unico 5 anni',
+    'Allievo ciclo unico 6 anni',
+    'Laurea Magistrale',
+]
 
-titles_login = [
-    title_default,
+titles_login = titles_default + [
     'Professore Associato',
     'Professore Ordinario',
     # 'Ricercatore T.D.',

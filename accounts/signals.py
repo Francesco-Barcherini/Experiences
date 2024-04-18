@@ -3,7 +3,7 @@ import logging
 from django.dispatch import receiver, Signal
 from core.utils import SECTOR_DICT
 from accounts.models import StudentAccount, CustomUser, FacultyMember
-from core.utils import sector as s, title_default as td
+from core.utils import titles_default as td
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 
@@ -23,13 +23,13 @@ def create_account(sender, instance, created, **kwargs):
             sector = SECTOR_DICT[instance.ou]
         else:
             logging.warning("Unrecognized sector \"%s\"" % instance.ou)
-        if created and sector == s and instance.title == td:
+        if created and instance.title in td:
             StudentAccount.objects.create(user=instance)
 
 
 @receiver(post_save, sender=CustomUser)
 def save_account(sender, instance, **kwargs):
-    if instance.ou in SECTOR_DICT.keys() and SECTOR_DICT[instance.ou] == s and StudentAccount.objects.filter(user=instance).exists():
+    if instance.ou in SECTOR_DICT.keys() and StudentAccount.objects.filter(user=instance).exists():
         instance.student.save()
 
 

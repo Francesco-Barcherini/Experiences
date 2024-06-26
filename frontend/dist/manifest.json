@@ -1,0 +1,15 @@
+{
+  "index.css": {
+    "file": "assets/index-35762efb.css",
+    "src": "index.css"
+  },
+  "index.html": {
+    "css": [
+      "assets/index-35762efb.css"
+    ],
+    "file": "assets/index-2328f140.js",
+    "isEntry": true,
+    "src": "index.html",
+    "imports": []
+  }
+}

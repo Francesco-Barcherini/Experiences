@@ -4,3 +4,6 @@ db.sqlite3
 requirements.txt.save
 */__pycache__/
 */api/__pycache__/
+*/migrations/__pycache__/
+*/templatetags/__pycache__/
+*/settings/__pycache__/

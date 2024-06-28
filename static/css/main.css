@@ -797,9 +797,6 @@ input[type="file"] {
   color: #449C9F;
 }
 
-
-<!--
--->
 .theme-toggle {
-  display: none !important;
+  display: none;
 }

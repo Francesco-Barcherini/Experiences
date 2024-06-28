@@ -45,10 +45,11 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'django_registration',
     'django_filters',
+    'corsheaders',	
 
     'accounts',
     'experiences',
-    'courses'
+    'courses',
 ]
 
 MIDDLEWARE = [
@@ -59,6 +60,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'medwebsite.urls'
@@ -124,7 +126,7 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/3.1/howto/static-files/
-VITE_APP_DIR = os.path.join(BASE_DIR, "frontend_react")
+VITE_APP_DIR = os.path.join(BASE_DIR, "frontend")
 
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "static"),

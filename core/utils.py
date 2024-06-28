@@ -19,7 +19,6 @@ titles_default = [
     'Allievo ciclo unico 6 anni',
     'Laurea Magistrale',
 ]
-
 titles_login = titles_default + [
     'Professore Associato',
     'Professore Ordinario',

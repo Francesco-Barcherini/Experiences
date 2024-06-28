@@ -39,4 +39,3 @@ urlpatterns = [
 urlpatterns.append(
     re_path(r"^(?!.*(api/))", IndexTemplateView.as_view(), name="entry-point")
 )
-# match all the routes but not the one that has api/

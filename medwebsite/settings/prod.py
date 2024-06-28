@@ -3,14 +3,17 @@
 from . import *  # Import base settings from settings/__init__.py
 
 DEBUG = False
-ALLOWED_HOSTS = ["www.experiences.santannapisa.it", "experiences.santannapisa.it",
-                 "193.205.80.231", "192.168.64.254", "localhost", "127.0.0.1:8000"]
+ALLOWED_HOSTS = ['www.experiences.santannapisa.it', 'experiences.santannapisa.it',
+        '193.205.80.231', '192.168.64.254', 'localhost', '127.0.0.1:8000']
 
 STATIC_ROOT = '/home/f.leonetti/static-serve/'
 STATIC_STORAGE = 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'
 MEDIA_ROOT = '/home/f.leonetti/uploads/'
 CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_SECURE = True
+
+CSRF_TRUSTED_ORIGINS = ['https://*.experiences.santannapisa.it']
+
 
 REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': (

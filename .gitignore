@@ -2,6 +2,7 @@ accounts_data.json
 activities_data.json
 db.sqlite3
 requirements.txt.save
+*.pyc
 */__pycache__/
 */api/__pycache__/
 */migrations/__pycache__/

@@ -4,4 +4,4 @@ Disallow: /amministrazione/
 
 
 
-Sitemap: https://medexperiences.santannapisa.it/sitemap.xml
+Sitemap: https://experiences.santannapisa.it/sitemap.xml

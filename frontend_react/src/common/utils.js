@@ -1,5 +1,5 @@
 export const baseUrl = import.meta.env.PROD
-  ? "https://medexperiences.santannapisa.it/"
+  ? "https://experiences.santannapisa.it/"
   : "http://127.0.0.1:8000/";
 
 export const capitalize = (s) => {

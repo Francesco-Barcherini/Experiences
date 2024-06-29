@@ -40,6 +40,12 @@ SECTOR_DICT = {
     'Cl. Sc. Sociali - Scienze Politiche': 'sci',
     'Cl. Sc. Sociali - Scienze Economiche': 'eco',
     'Cl. Sc. Sociali - Giurisprudenza': 'giu',
+    'Cl. Sc. Sperimentali - Ingegne': 'ing',
+    'Cl. Sc. Sperimentali - Medicin': 'med',
+    'Cl. Sc. Sperimentali - Agraria': 'agr',
+    'Cl. Sc. Sociali - Giurispruden': 'giu',
+    'Cl. Sc. Sociali - Scienze Poli': 'sci',
+    'Cl. Sc. Sociali - Scienze Econ': 'eco',
     'Amministratore sito': 'admin',
 }
 

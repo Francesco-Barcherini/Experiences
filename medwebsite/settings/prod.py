@@ -4,7 +4,7 @@ from . import *  # Import base settings from settings/__init__.py
 
 DEBUG = False
 ALLOWED_HOSTS = ['www.experiences.santannapisa.it', 'experiences.santannapisa.it',
-        '193.205.80.231', '192.168.64.254', 'localhost', '127.0.0.1:8000']
+        '193.205.80.231', '192.168.64.254', 'localhost', '127.0.0.1:8000', '0.0.0.0']
 
 STATIC_ROOT = '/home/f.leonetti/static-serve/'
 STATIC_STORAGE = 'django.contrib.staticfiles.storage.ManifestStaticFilesStorage'

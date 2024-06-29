@@ -135,6 +135,9 @@ class ExperienceViewSet(viewsets.ModelViewSet):
     parser_classes = [MultipartJsonParser, ]
 
     def get_queryset(self):
+        user = self.request.user
+        sector = user.ou if hasattr(user, 'ou') else None
+        self.queryset = self.queryset.filter(author__user__ou=sector) if sector else self.queryset
         return experience_filter(self.request.query_params, self.queryset)
 
     def perform_create(self, serializer):

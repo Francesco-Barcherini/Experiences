@@ -19,17 +19,22 @@ def create_account(sender, instance, created, **kwargs):
             faculty_member.save()
     else:
         sector = None
-        if instance.ou in SECTOR_DICT:
+        if hasattr(instance, 'x-oubreve') and instance.x-oubreve in SECTOR_DICT.keys():
+            sector = SECTOR_DICT[instance.x-oubreve]
+        elif hasattr(instance, 'ou') and  instance.ou in SECTOR_DICT.keys():
             sector = SECTOR_DICT[instance.ou]
         else:
-            logging.warning("Unrecognized sector \"%s\"" % instance.ou)
-        if created and instance.title in td:
+            logging.warning("Unrecognized sector \"%s\"" % instance.x-oubreve)
+            instance.delete()
+        if created and sector and instance.title in td:
+            instance.ou = sector
             StudentAccount.objects.create(user=instance)
 
 
 @receiver(post_save, sender=CustomUser)
 def save_account(sender, instance, **kwargs):
-    if instance.ou in SECTOR_DICT.keys() and StudentAccount.objects.filter(user=instance).exists():
+    if instance.x-oubreve in SECTOR_DICT.keys() and StudentAccount.objects.filter(user=instance).exists():
+        instance.student.ou = SECTOR_DICT[instance.x-oubreve]
         instance.student.save()
 
 

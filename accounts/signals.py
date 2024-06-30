@@ -19,24 +19,17 @@ def create_account(sender, instance, created, **kwargs):
             faculty_member.save()
     else:
         sector = None
-        ou_ldap = getattr(instance, 'x-oubreve', None)
-        if ou_ldap in SECTOR_DICT.keys():
-            sector = SECTOR_DICT[ou_ldap]
-        elif hasattr(instance, 'ou') and  instance.ou in SECTOR_DICT.keys():
+        if instance.ou in SECTOR_DICT:
             sector = SECTOR_DICT[instance.ou]
         else:
-            logging.warning("Unrecognized sector \"%s\"" % ou_ldap)
-            instance.delete()
-        if created and sector and instance.title in td:
-            instance.ou = sector
+            logging.warning("Unrecognized sector \"%s\"" % instance.ou)
+        if created and instance.title in td:
             StudentAccount.objects.create(user=instance)
 
 
 @receiver(post_save, sender=CustomUser)
 def save_account(sender, instance, **kwargs):
-    ou_ldap = getattr(instance, 'x-oubreve', None)
-    if ou_ldap in SECTOR_DICT.keys() and StudentAccount.objects.filter(user=instance).exists():
-        instance.student.ou = SECTOR_DICT[ou_ldap]
+    if instance.ou in SECTOR_DICT.keys() and StudentAccount.objects.filter(user=instance).exists():
         instance.student.save()
 
 

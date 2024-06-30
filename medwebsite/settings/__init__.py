@@ -183,7 +183,7 @@ AUTH_LDAP_USER_ATTR_MAP = {
     "last_name": "sn",
     "email": "mail",
     "title": "title",
-    "ou": "ou",
+    "ou": "x-oubreve",
     "employeeType": "employeeType",
 }
 # Site

@@ -68,5 +68,15 @@
       "email": "mario.meola@santannapisa.it",
       "ssd": "MED/14"
     }
+  },
+  {
+    "model": "accounts.facultymember",
+    "pk": 8,
+    "fields": {
+      "first_name": "Altro",
+      "last_name": "Docente",
+      "email": "experiencessantanna@gmail.com",
+      "ssd": "XXX/00"
+    }
   }
 ]

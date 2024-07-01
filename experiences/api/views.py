@@ -196,7 +196,9 @@ class ExperienceTypeGraphDataApiView(views.APIView):
 
     def get(self, request, format=None):
         data = {}
-        for el in Experience.objects.all():
+        user = request.user
+        sector = user.ou
+        for el in Experience.objects.filter(author__user__ou=sector):
             if self.getTypeName(el.type) in list(data.keys()):
                 data[self.getTypeName(el.type)] += 1
             else:
@@ -207,7 +209,9 @@ class ExperienceTypeGraphDataApiView(views.APIView):
 class ExperienceCountryGraphDataApiView(views.APIView):
     def get(self, request, format=None):
         data = {}
-        for el in Experience.objects.all():
+        user = request.user
+        sector = user.ou
+        for el in Experience.objects.filter(author__user__ou=sector):
             if el.city.country in list(data.keys()):
                 data[el.city.country] += 1
             else:
@@ -218,7 +222,9 @@ class ExperienceCountryGraphDataApiView(views.APIView):
 class ExperienceTagGraphDataApiView(views.APIView):
     def get(self, request, format=None):
         data = {}
-        for el in Experience.objects.all():
+        user = request.user
+        sector = user.ou
+        for el in Experience.objects.filter(author__user__ou=sector):
             for t in el.tags.all():
                 if t.name in list(data.keys()):
                     data[t.name] += 1

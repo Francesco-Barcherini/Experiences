@@ -75,7 +75,7 @@ class Tag(models.Model):
         return self.experiences.count()
 
     def get_opp_count(self):
-        return self.opportunities.count()
+        return 0 #self.opportunities.count()
 
 
 class University(models.Model):

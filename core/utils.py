@@ -27,6 +27,15 @@ titles_login = titles_default + [
     'Amministratore'  # superuser
 ]
 
+SECTORS = {
+    'Ingegneria': 'ing',
+    'Medicina': 'med',
+    'Agraria': 'agr',
+    'Scienze Politiche': 'sci',
+    'Economia': 'eco',
+    'Giurisprudenza': 'giu',
+}
+
 SECTOR_DICT = {
     'Cl. Sc. Sperimentali  Ingegneria': 'ing',
     'Cl. Sc. Sperimentali  Medicina': 'med',
@@ -48,6 +57,7 @@ SECTOR_DICT = {
     'Cl. Sc. Sociali - Scienze Econ': 'eco',
     'Amministratore sito': 'admin',
 }
+SECTOR_DICT.update(SECTORS)
 
 YEAR_DICT = {
     '1': 'I',

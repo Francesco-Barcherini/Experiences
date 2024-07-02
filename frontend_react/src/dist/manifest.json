@@ -1,0 +1,14 @@
+{
+  "index.css": {
+    "file": "assets/index-25992070.css",
+    "src": "index.css"
+  },
+  "index.html": {
+    "css": [
+      "assets/index-25992070.css"
+    ],
+    "file": "assets/index-9e08b5d3.js",
+    "isEntry": true,
+    "src": "index.html"
+  }
+}

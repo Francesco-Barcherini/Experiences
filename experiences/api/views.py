@@ -16,7 +16,7 @@ from experiences.api.serializers import TagSerializer, ExperienceSerializer, \
 from experiences.api.permissions import IsAuthorOrReadOnly, IsAuth1OrReadOnly
 from experiences.models import Tag, Experience, UnipiInternship, University, City
 from core.utils import EXPERIENCE_TYPES, EXP_GROUP_TAGS, OPP_GROUP_TAGS, WARDS, switcher, UNIPI_INTERNSHIP_PLACES, \
-    ATTENDANCE_CHOICES, UNIPI_INTERNSHIP_YEAR, COUNTRIES, ITALY_REGIONS
+    ATTENDANCE_CHOICES, UNIPI_INTERNSHIP_YEAR, COUNTRIES, ITALY_REGIONS, SECTOR_DICT
 from collections import Counter
 
 User = get_user_model()
@@ -136,8 +136,10 @@ class ExperienceViewSet(viewsets.ModelViewSet):
 
     def get_queryset(self):
         user = self.request.user
-        sector = user.ou if hasattr(user, 'ou') else None
-        self.queryset = self.queryset.filter(author__user__ou=sector) if sector else self.queryset
+        sector = user.ou
+        if sector:
+            # filtro per gli utenti che hanno in ou un valore che corrisponde allo stesso settore dell'utente loggato
+            self.queryset = self.queryset.filter(author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value == SECTOR_DICT.get(sector)])
         return experience_filter(self.request.query_params, self.queryset)
 
     def perform_create(self, serializer):
@@ -198,7 +200,7 @@ class ExperienceTypeGraphDataApiView(views.APIView):
         data = {}
         user = request.user
         sector = user.ou
-        for el in Experience.objects.filter(author__user__ou=sector):
+        for el in Experience.objects.filter(author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value == SECTOR_DICT.get(sector)]):
             if self.getTypeName(el.type) in list(data.keys()):
                 data[self.getTypeName(el.type)] += 1
             else:
@@ -211,7 +213,7 @@ class ExperienceCountryGraphDataApiView(views.APIView):
         data = {}
         user = request.user
         sector = user.ou
-        for el in Experience.objects.filter(author__user__ou=sector):
+        for el in Experience.objects.filter(author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value == SECTOR_DICT.get(sector)]):
             if el.city.country in list(data.keys()):
                 data[el.city.country] += 1
             else:
@@ -224,7 +226,7 @@ class ExperienceTagGraphDataApiView(views.APIView):
         data = {}
         user = request.user
         sector = user.ou
-        for el in Experience.objects.filter(author__user__ou=sector):
+        for el in Experience.objects.filter(author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value == SECTOR_DICT.get(sector)]):
             for t in el.tags.all():
                 if t.name in list(data.keys()):
                     data[t.name] += 1

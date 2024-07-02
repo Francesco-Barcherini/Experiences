@@ -24,12 +24,16 @@ def render_vite_bundle():
             f"Vite manifest file not found or invalid. Maybe your {settings.VITE_APP_DIR}/dist/manifest.json file is empty?"
         )
 
-    imports_files = "".join(
-        [
-            f'<script type="module" src="/static/{manifest[file]["file"]}"></script>'
-            for file in manifest["index.html"]["imports"]
-        ]
-    )
+    # Check if "imports" key exists in manifest["index.html"] and is not None
+    if "imports" in manifest["index.html"] and manifest["index.html"]["imports"] is not None:
+        imports_files = "".join(
+            [
+                f'<script type="module" src="/static/{manifest[file]["file"]}"></script>'
+                for file in manifest["index.html"]["imports"]
+            ]
+        )
+    else:
+        imports_files = ""
 
     return mark_safe(
         f"""<script type="module" src="/static/{manifest['index.html']['file']}"></script>

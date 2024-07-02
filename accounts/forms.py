@@ -12,7 +12,7 @@ from django.forms import ValidationError
 from django.db import IntegrityError
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
-from core.utils import titles_login as titles
+from core.utils import titles_login as titles, SECTORS
 
 User = get_user_model()
 
@@ -187,6 +187,8 @@ class ExStudentRegistrationForm(RegistrationForm):
     first_name = forms.CharField(required=True, max_length=150, label='Nome')
     last_name = forms.CharField(required=True, max_length=150, label='Cognome')
 
+    sector = forms.ChoiceField(choices=[], required=True, label='Settore')
+
     entry_year = forms.ChoiceField(choices=entry_year_generator(6), required=True,
                                    label='Anno accademico della immatricolazione a medicina')
     tutor = forms.ChoiceField(choices=[], required=True, label='Tutor')
@@ -200,6 +202,7 @@ class ExStudentRegistrationForm(RegistrationForm):
     def __init__(self, *args, **kwargs):
         self.request = kwargs.pop("request")
         super(ExStudentRegistrationForm, self).__init__(*args, **kwargs)
+        self.fields['sector'].choices = [(key,key) for key in SECTORS]
         self.fields['entry_year'].choices = entry_year_generator(6)
         self.fields['tutor'].choices = FacultyMember.objects.list()
 
@@ -231,7 +234,7 @@ class ExStudentRegistrationForm(RegistrationForm):
         user.email = self.clean_email()
         user.title = 'Ex-Allievo ciclo unico 6 anni'
         user.employeeType = 'Corso Ordinario Ciclo Unico 6 Anni (terminato)'
-        user.ou = 'Cl. Sc. Sperimentali - Medicina'
+        user.ou = self.cleaned_data.get('sector')
         user.is_active = False
         user.dpc = self.cleaned_data.get('data_treatment')
         if commit:

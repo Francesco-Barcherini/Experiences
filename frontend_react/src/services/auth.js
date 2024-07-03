@@ -7,6 +7,7 @@ export const getUserData = async () => {
       userName: response.data.username,
       fullName: response.data.full_name,
       email: response.data.email,
+      ou: response.data.ou,
       isAuth1: response.data.is_auth1,
       isAuth2: response.data.is_auth2,
       isAuth3: response.data.is_auth3,

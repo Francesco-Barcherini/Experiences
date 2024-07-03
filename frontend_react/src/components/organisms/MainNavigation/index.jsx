@@ -58,7 +58,7 @@ const MainNavigation = ({ className }) => {
       text: "Logout",
       link: "/accounts/logout/",
     },
-  ];
+  ].filter(Boolean);
 
   return (
     <header className={`${styles.header} ${className}`}>

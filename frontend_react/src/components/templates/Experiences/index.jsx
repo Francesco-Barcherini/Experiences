@@ -4,6 +4,8 @@ import ListActionsRow from "_organisms/ListActionsRow";
 import ListContentRow from "_organisms/ListContentRow";
 import Table from "_molecules/Table";
 import ExperienceGraphsRow from "_molecules/ExperienceGraphsRow";
+import useAuth from "_hooks/use-auth.jsx";
+import { SECTOR_DICT } from "_/common/utils";
 
 const Experiences = ({
   experiences,
@@ -21,6 +23,7 @@ const Experiences = ({
   graphData,
 }) => {
   const [areFiltersOpened, setAreFiltersOpened] = useState(false);
+  const {userOu} = useAuth();
 
   const toggleFilters = () => {
     setAreFiltersOpened((prev) => !prev);
@@ -58,6 +61,7 @@ const Experiences = ({
         <Table data={experiences} keyID="id" header={tableHeader} />
       </ListContentRow>
       {!isLoading && hasExperiences && <ExperienceGraphsRow data={graphData} />}
+      {SECTOR_DICT[userOu] === "med" && (<iframe src="https://www.google.com/maps/d/embed?mid=1N_zgOZ4dQDc_ZlfpAYPD0vmCiubvGRg&hl=it&ehbc=2E312F" width="640" height="480"></iframe>)}
     </div>
   );
 };

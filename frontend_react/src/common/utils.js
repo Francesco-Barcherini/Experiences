@@ -117,3 +117,31 @@ export const getValueFromNestedArray = (array, label) => {
     if (x[1] === label) return x[0];
   }
 };
+
+export const SECTOR_DICT = {
+  'Cl. Sc. Sperimentali  Ingegneria': 'ing',
+  'Cl. Sc. Sperimentali  Medicina': 'med',
+  'Cl. Sc. Sperimentali  Agraria': 'agr',
+  'Cl. Sc. Sociali  Scienze Politiche': 'sci',
+  'Cl. Sc. Sociali  Scienze Economiche': 'eco',
+  'Cl. Sc. Sociali  Giurisprudenza': 'giu',
+  'Cl. Sc. Sperimentali - Ingegneria': 'ing',
+  'Cl. Sc. Sperimentali - Medicina': 'med',
+  'Cl. Sc. Sperimentali - Agraria': 'agr',
+  'Cl. Sc. Sociali - Scienze Politiche': 'sci',
+  'Cl. Sc. Sociali - Scienze Economiche': 'eco',
+  'Cl. Sc. Sociali - Giurisprudenza': 'giu',
+  'Cl. Sc. Sperimentali - Ingegne': 'ing',
+  'Cl. Sc. Sperimentali - Medicin': 'med',
+  'Cl. Sc. Sperimentali - Agraria': 'agr',
+  'Cl. Sc. Sociali - Giurispruden': 'giu',
+  'Cl. Sc. Sociali - Scienze Poli': 'sci',
+  'Cl. Sc. Sociali - Scienze Econ': 'eco',
+  'Ingegneria': 'ing',
+  'Medicina': 'med',
+  'Agraria': 'agr',
+  'Scienze Politiche': 'sci',
+  'Economia': 'eco',
+  'Giurisprudenza': 'giu',
+  'Amministratore sito': 'admin',
+};

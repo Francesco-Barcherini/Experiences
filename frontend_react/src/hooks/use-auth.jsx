@@ -39,6 +39,7 @@ const useAuth = () => {
   return {
     userFullName: authCtx.userFullName,
     userEmail: authCtx.userEmail,
+    userOu: authCtx.userOu,
     userIsAuth1: authCtx.userIsAuth1,
     userIsAuth2: authCtx.userIsAuth2,
     userIsAuth3: authCtx.userIsAuth3,

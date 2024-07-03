@@ -9,7 +9,7 @@
       <div class="col-12">
         <form method="post">{% csrf_token %}
           <div class="form-group">
-            <label for="entry_year">Anno accademico di iscrizione a medicina</label>
+            <label for="entry_year">Anno accademico di iscrizione a Scuola</label>
             <select id="entry_year" name="entry_year" class="select-css">
               {% for x,y in form.fields.entry_year.choices %}
                 <option value="{{ x }}" {% if form.fields.entry_year.value == x %} selected{% endif %}>{{ y }}</option>

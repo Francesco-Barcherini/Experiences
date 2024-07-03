@@ -66,7 +66,7 @@ class StudentAccountAdmin(admin.ModelAdmin):
         return obj.get_entry_year()
 
     get_year.short_description = 'Anno accademico'
-    get_entry_year.short_description = 'Anno di iscrizione a medicina'
+    get_entry_year.short_description = 'Anno di iscrizione a Scuola'
 
     list_display = ('user', 'get_entry_year', 'get_year', 'tutor', 'is_set_up')
     list_filter = ('is_set_up',)

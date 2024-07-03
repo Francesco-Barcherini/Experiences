@@ -62,7 +62,7 @@ const HomePage = () => {
     "/static/img/frontend/home/internship1.jpeg"
   );
 
-  document.title = "Med. Sant'Anna Esperienze & Tirocini";
+  document.title = "Sant'Anna Esperienze & Tirocini";
 
   return (
     <Home

@@ -183,9 +183,9 @@ class WhitelistEmail(models.Model):
 class StudentAccount(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='student',
                                 primary_key=True, verbose_name='user')
-    entry_year = models.IntegerField(_('anno accademico della immatricolazione a medicina'),
+    entry_year = models.IntegerField(_('anno accademico della immatricolazione a Scuola'),
                                      blank=True, null=True,
-                                     help_text=_('anno di immatricolazione alla facoltà di medicina'))
+                                     help_text=_('anno di immatricolazione alla facoltà di Scuola'))
     tutor = models.CharField(_('tutor'), max_length=300, blank=True, null=True)
     is_set_up = models.BooleanField(_('registrazione completa?'), default=False)
     objects = StudentAccountManager()

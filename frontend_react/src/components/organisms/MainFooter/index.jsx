@@ -24,7 +24,7 @@ const MainFooter = ({ userIsStaff, className }) => {
           {links.map((item, index) => (
             <Link {...item} key={index} className="mb-1" />
           ))}
-          <Copyright text="Copyright &copy; Scuola Superiore Sant' Anna 2023" />
+          <Copyright text={`Copyright &copy; Scuola Superiore Sant' Anna ${new Date().getFullYear()}`} />
         </div>
       </div>
     </footer>

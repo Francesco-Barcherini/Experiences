@@ -63,7 +63,7 @@ const MainNavigation = ({ className }) => {
     <header className={`${styles.header} ${className}`}>
       <nav className={styles.nav}>
         <div className={styles.navbar}>
-          <NavLogo text="Med. Sant'Anna" link="/" />
+          <NavLogo text="Exp. Sant'Anna" link="/" />
           <NavCollapsedButton onClick={toggleNavBar.bind("payload", true)} />
         </div>
         <div

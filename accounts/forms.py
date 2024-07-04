@@ -157,7 +157,7 @@ class UserAdminChangeForm(forms.ModelForm):
 
 class AccountActivationForm(forms.ModelForm):
     entry_year = forms.ChoiceField(choices=entry_year_generator(), required=True,
-                                   label='Anno accademico della immatricolazione a medicina')
+                                   label='Anno accademico della immatricolazione a Scuola')
     tutor = forms.ChoiceField(choices=[], required=True, label='Tutor')
 
     data_treatment = forms.BooleanField(label="Accetti le condizioni", required=False)
@@ -190,7 +190,7 @@ class ExStudentRegistrationForm(RegistrationForm):
     sector = forms.ChoiceField(choices=[], required=True, label='Settore')
 
     entry_year = forms.ChoiceField(choices=entry_year_generator(6), required=True,
-                                   label='Anno accademico della immatricolazione a medicina')
+                                   label='Anno accademico della immatricolazione a Scuola')
     tutor = forms.ChoiceField(choices=[], required=True, label='Tutor')
 
     data_treatment = forms.BooleanField(required=True, label="Accetti le condizioni")
@@ -254,7 +254,7 @@ class ExStudentRegistrationForm(RegistrationForm):
 
         WhitelistEmail.objects.create(email=user.email)
         staff_users = User.objects.filter(is_staff=True)
-        subject = "Registrazione dell'ex-allievo %s %s al sito MEDSSSUP" \
+        subject = "Registrazione dell'ex-allievo %s %s al sito Esperienze SSSUP" \
                   % (user.first_name, user.last_name)
         if is_account_created:
             html_message = render_to_string('accounts/staff_notification_email.html', {

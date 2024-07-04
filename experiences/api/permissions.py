@@ -21,7 +21,7 @@ class IsAuthorOrReadOnly(permissions.BasePermission):
 
 
 class IsAuth1OrReadOnly(permissions.BasePermission):
-    message = 'Per effetuare una qualunque azione devi completare la registrazione e devi essere un medico'
+    message = 'Per effetuare una qualunque azione devi completare la registrazione'
 
     def has_permission(self, request, view):
         if request.method in permissions.SAFE_METHODS:

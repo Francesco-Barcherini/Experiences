@@ -5,9 +5,10 @@ import NavCollapsedButton from "_atoms/NavCollapsedButton";
 import Navigation from "_molecules/Navigation";
 import Switcher from "_molecules/Switcher";
 import styles from "./index.module.css";
+import { SECTOR_DICT } from "_/common/utils";
 
 const MainNavigation = ({ className }) => {
-  const { userIsAuth1, theme, changeUserTheme } = useAuth();
+  const { userOu, userIsAuth1, theme, changeUserTheme } = useAuth();
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -35,7 +36,7 @@ const MainNavigation = ({ className }) => {
       link: "/esperienze",
       end: false,
     },
-    userIsAuth1 && {
+    userIsAuth1 && SECTOR_DICT[userOu] === "med" && {
       text: "Tirocini",
       link: "/tirocini-curricolari",
     },
@@ -57,13 +58,13 @@ const MainNavigation = ({ className }) => {
       text: "Logout",
       link: "/accounts/logout/",
     },
-  ];
+  ].filter(Boolean);
 
   return (
     <header className={`${styles.header} ${className}`}>
       <nav className={styles.nav}>
         <div className={styles.navbar}>
-          <NavLogo text="Med. Sant'Anna" link="/" />
+          <NavLogo text="Exp. Sant'Anna" link="/" />
           <NavCollapsedButton onClick={toggleNavBar.bind("payload", true)} />
         </div>
         <div

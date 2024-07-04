@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.http import HttpRequest
 from .models import Rating, Tag, Experience, \
     CongressConferenceSummerSchoolAdditionalAttributes, SfsLabErasmusAdditionalAttributes, \
     InternshipAdditionalAttributes, \
@@ -7,7 +8,7 @@ from django.utils.html import format_html
 from .forms import TagAdminForm, RatingAdminForm, ExperienceChangeAdminForm, ExperienceCreationAdminForm, \
     UnipiInternshipAdminForm
 from core.utils import EXPERIENCE_TYPES, switcher, EXP_GROUP_TAGS, OPP_GROUP_TAGS, UNIPI_INTERNSHIP_YEAR, \
-    UNIPI_INTERNSHIP_PLACES, WARDS
+    UNIPI_INTERNSHIP_PLACES, WARDS, SECTOR_DICT
 
 
 class TagAdmin(admin.ModelAdmin):
@@ -50,8 +51,21 @@ class CityAdmin(admin.ModelAdmin):
     search_fields = ('city', 'region', 'country')
     ordering = ('country', 'city')
 
+# Create an admin which filters sector
+class ExperienceAttributesAdmin(admin.ModelAdmin):
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
 
-class RatingAdmin(admin.ModelAdmin):
+        if request.user.is_superuser or request.user.is_staff:
+            return qs
+        elif request.user.groups.filter(name='Rappset').exists():
+            sector = request.user.ou
+            return qs.filter(experience__author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value == SECTOR_DICT.get(sector)])
+        else:
+            raise PermissionError(f"User {request.user} has no permission to view this page")
+
+
+class RatingAdmin(ExperienceAttributesAdmin): 
     form = RatingAdminForm
 
     def experience_link(self, obj):
@@ -150,7 +164,7 @@ class ExperienceAdmin(admin.ModelAdmin):
 
     list_filter = ['type']
 
-    search_fields = ['title', 'author__first_name', 'author__last_name', 'tags__name']
+    search_fields = ['description', 'author__user__first_name', 'author__user__last_name', 'tags__name']
 
     ordering = ['created_at', 'started_at', 'ended_at']
 
@@ -194,6 +208,17 @@ class ExperienceAdmin(admin.ModelAdmin):
             'fields': ('img', 'universities', 'tags'),
         }),
     )
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+
+        if request.user.is_superuser or request.user.is_staff:
+            return qs
+        elif request.user.groups.filter(name='Rappset').exists():
+            sector = request.user.ou
+            return qs.filter(author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value == SECTOR_DICT.get(sector)])
+        else:
+            raise PermissionError(f"User {request.user} has no permission to view this page")
 
     def get_fieldsets(self, request, obj=None):
         if not obj:
@@ -276,11 +301,13 @@ class UnipiInternshipAdmin(admin.ModelAdmin):
         }),
     )
 
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser or request.user.is_staff or (request.user.groups.filter(name='Rappset').exists() and SECTOR_DICT[request.user.ou] == 'med')
 
 admin.site.register(Experience, ExperienceAdmin)
-admin.site.register(SfsLabErasmusAdditionalAttributes)
-admin.site.register(CongressConferenceSummerSchoolAdditionalAttributes)
-admin.site.register(InternshipAdditionalAttributes)
+admin.site.register(SfsLabErasmusAdditionalAttributes, ExperienceAttributesAdmin)
+admin.site.register(CongressConferenceSummerSchoolAdditionalAttributes, ExperienceAttributesAdmin)
+admin.site.register(InternshipAdditionalAttributes, ExperienceAttributesAdmin)
 admin.site.register(UnipiInternship, UnipiInternshipAdmin)
 admin.site.register(Tag, TagAdmin)
 admin.site.register(City, CityAdmin)

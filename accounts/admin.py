@@ -66,7 +66,7 @@ class StudentAccountAdmin(admin.ModelAdmin):
         return obj.get_entry_year()
 
     get_year.short_description = 'Anno accademico'
-    get_entry_year.short_description = 'Anno di iscrizione a medicina'
+    get_entry_year.short_description = 'Anno di iscrizione a Scuola'
 
     list_display = ('user', 'get_entry_year', 'get_year', 'tutor', 'is_set_up')
     list_filter = ('is_set_up',)
@@ -96,12 +96,12 @@ admin.site.register(FacultyMember, FacultyMemberAdmin)
 
 
 def has_permission(self, request):
-    return request.user.is_active and (request.user.is_staff or request.user.groups.filter(name='rappset').exists())
+    return request.user.is_active and (request.user.is_staff or request.user.groups.filter(name='Rappset').exists())
 
 
 class GroupAdminAuthenticationForm(AdminAuthenticationForm):
     def confirm_login_allowed(self, user):
-        if user.groups.filter(name="rappset").exists():
+        if user.groups.filter(name="Rappset").exists():
             user.is_staff = True
         super().confirm_login_allowed(user)
 

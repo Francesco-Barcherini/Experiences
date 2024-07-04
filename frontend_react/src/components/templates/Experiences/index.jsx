@@ -4,6 +4,8 @@ import ListActionsRow from "_organisms/ListActionsRow";
 import ListContentRow from "_organisms/ListContentRow";
 import Table from "_molecules/Table";
 import ExperienceGraphsRow from "_molecules/ExperienceGraphsRow";
+import useAuth from "_hooks/use-auth.jsx";
+import { SECTOR_DICT } from "_/common/utils";
 
 const Experiences = ({
   experiences,
@@ -21,6 +23,7 @@ const Experiences = ({
   graphData,
 }) => {
   const [areFiltersOpened, setAreFiltersOpened] = useState(false);
+  const {userOu} = useAuth();
 
   const toggleFilters = () => {
     setAreFiltersOpened((prev) => !prev);
@@ -54,10 +57,20 @@ const Experiences = ({
         hasNext={hasNext}
         getNewItems={getNewExperiences}
         filterClickHandler={toggleFilters}
+	isExpPage = {true}
       >
         <Table data={experiences} keyID="id" header={tableHeader} />
+        {!isLoading && hasExperiences && <ExperienceGraphsRow data={graphData} />}
+        {!isLoading && SECTOR_DICT[userOu] === "med" && (
+          <div className={`row mt-1 pb-1`}>
+            <h2 className="col-12"> Mappa dei laboratori </h2>
+            <div class="col-md-4 text-center">
+              <iframe src="https://www.google.com/maps/d/embed?mid=1N_zgOZ4dQDc_ZlfpAYPD0vmCiubvGRg&hl=it&ehbc=2E312F" width="640" height="480"></iframe>
+            </div>
+          </div>
+          )
+        }
       </ListContentRow>
-      {!isLoading && hasExperiences && <ExperienceGraphsRow data={graphData} />}
     </div>
   );
 };

@@ -11,6 +11,7 @@ class UserDisplaySerializer(serializers.ModelSerializer):
     date_joined = serializers.SerializerMethodField(read_only=True)
     last_login = serializers.SerializerMethodField(read_only=True)
     full_name = serializers.SerializerMethodField(read_only=True)
+    ou = serializers.SerializerMethodField(read_only=True)
     is_auth1 = serializers.SerializerMethodField(read_only=True)
     is_auth2 = serializers.SerializerMethodField(read_only=True)
     is_auth3 = serializers.SerializerMethodField(read_only=True)
@@ -29,6 +30,9 @@ class UserDisplaySerializer(serializers.ModelSerializer):
 
     def get_full_name(self, instance):
         return instance.get_full_name()
+    
+    def get_ou(self, instance):
+        return instance.ou
 
     def get_is_auth1(self, instance):
         return instance.is_auth1
@@ -43,7 +47,7 @@ class UserDisplaySerializer(serializers.ModelSerializer):
         return instance.is_auth4
 
     def get_is_staff(self, instance):
-        return instance.is_staff
+        return instance.is_staff or instance.groups.filter(name='Rappset').exists()
 
 
 class UserUpdateDpcSerializer(serializers.ModelSerializer):

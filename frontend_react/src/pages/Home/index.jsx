@@ -8,7 +8,7 @@ import Home from "_templates/Home";
 const HomePage = () => {
   const location = useLocation();
 
-  const { userDpc, updateUserDpc, loadUserData, animated } = useAuth();
+  const { userDpc, updateUserDpc, loadUserData, animated, userOu} = useAuth();
 
   const [showDpcModal, setShowDpcModal] = useState(
     !userDpc || (!userDpc && location.state?.type === "dpc")
@@ -62,7 +62,7 @@ const HomePage = () => {
     "/static/img/frontend/home/internship1.jpeg"
   );
 
-  document.title = "Med. Sant'Anna Esperienze & Tirocini";
+  document.title = "Sant'Anna Esperienze & Tirocini";
 
   return (
     <Home
@@ -77,6 +77,7 @@ const HomePage = () => {
       submitDpcData={submitDpcData}
       showDpcModal={showDpcModal}
       handleError={handleError}
+      userOu={userOu}
     />
   );
 };

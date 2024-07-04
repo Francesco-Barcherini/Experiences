@@ -101,7 +101,7 @@ def has_permission(self, request):
 
 class GroupAdminAuthenticationForm(AdminAuthenticationForm):
     def confirm_login_allowed(self, user):
-        if user.groups.filter(name="rappset").exists():
+        if user.groups.filter(name="Rappset").exists():
             user.is_staff = True
         super().confirm_login_allowed(user)
 

@@ -59,9 +59,9 @@ const Experiences = ({
         filterClickHandler={toggleFilters}
       >
         <Table data={experiences} keyID="id" header={tableHeader} />
+        {!isLoading && hasExperiences && <ExperienceGraphsRow data={graphData} />}
+        {!isLoading && SECTOR_DICT[userOu] === "med" && (<iframe src="https://www.google.com/maps/d/embed?mid=1N_zgOZ4dQDc_ZlfpAYPD0vmCiubvGRg&hl=it&ehbc=2E312F" width="640" height="480"></iframe>)}
       </ListContentRow>
-      {!isLoading && hasExperiences && <ExperienceGraphsRow data={graphData} />}
-      {SECTOR_DICT[userOu] === "med" && (<iframe src="https://www.google.com/maps/d/embed?mid=1N_zgOZ4dQDc_ZlfpAYPD0vmCiubvGRg&hl=it&ehbc=2E312F" width="640" height="480"></iframe>)}
     </div>
   );
 };

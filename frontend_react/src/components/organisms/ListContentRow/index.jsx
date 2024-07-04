@@ -17,6 +17,7 @@ const ListContentRow = ({
   getNewItems,
   children,
   filterClickHandler,
+  isExpPage,
 }) => {
   const { width } = useWindowSize();
 
@@ -39,7 +40,7 @@ const ListContentRow = ({
             {isLoading && hasItems && <Spinner />}
             {!isLoading && hasItems && (
               <>
-                {children}
+                {isExpPage ? children[0] : children}
                 {hasNext && (
                   <div className="mt-1">
                     <TextButton onClick={getNewItems} mode="primary">
@@ -47,6 +48,7 @@ const ListContentRow = ({
                     </TextButton>
                   </div>
                 )}
+		{isExpPage ? children.slice(1) : null}
               </>
             )}
             {!isLoading && !hasItems && (

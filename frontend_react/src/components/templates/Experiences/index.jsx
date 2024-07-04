@@ -57,6 +57,7 @@ const Experiences = ({
         hasNext={hasNext}
         getNewItems={getNewExperiences}
         filterClickHandler={toggleFilters}
+	isExpPage = {true}
       >
         <Table data={experiences} keyID="id" header={tableHeader} />
         {!isLoading && hasExperiences && <ExperienceGraphsRow data={graphData} />}

@@ -47,7 +47,7 @@ class UserDisplaySerializer(serializers.ModelSerializer):
         return instance.is_auth4
 
     def get_is_staff(self, instance):
-        return instance.is_staff
+        return instance.is_staff or instance.groups.filter(name='Rappset').exists()
 
 
 class UserUpdateDpcSerializer(serializers.ModelSerializer):

@@ -96,7 +96,7 @@ admin.site.register(FacultyMember, FacultyMemberAdmin)
 
 
 def has_permission(self, request):
-    return request.user.is_active and (request.user.is_staff or request.user.groups.filter(name='rappset').exists())
+    return request.user.is_active and (request.user.is_staff or request.user.groups.filter(name='Rappset').exists())
 
 
 class GroupAdminAuthenticationForm(AdminAuthenticationForm):

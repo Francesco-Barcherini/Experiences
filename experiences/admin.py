@@ -164,7 +164,7 @@ class ExperienceAdmin(admin.ModelAdmin):
 
     list_filter = ['type']
 
-    search_fields = ['title', 'author__first_name', 'author__last_name', 'tags__name']
+    search_fields = ['description', 'author__user__first_name', 'author__user__last_name', 'tags__name']
 
     ordering = ['created_at', 'started_at', 'ended_at']
 

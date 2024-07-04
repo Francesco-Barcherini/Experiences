@@ -8,7 +8,7 @@ import Home from "_templates/Home";
 const HomePage = () => {
   const location = useLocation();
 
-  const { userDpc, updateUserDpc, loadUserData, animated } = useAuth();
+  const { userDpc, updateUserDpc, loadUserData, animated, userOu} = useAuth();
 
   const [showDpcModal, setShowDpcModal] = useState(
     !userDpc || (!userDpc && location.state?.type === "dpc")
@@ -77,6 +77,7 @@ const HomePage = () => {
       submitDpcData={submitDpcData}
       showDpcModal={showDpcModal}
       handleError={handleError}
+      userOu={userOu}
     />
   );
 };

@@ -60,7 +60,15 @@ const Experiences = ({
       >
         <Table data={experiences} keyID="id" header={tableHeader} />
         {!isLoading && hasExperiences && <ExperienceGraphsRow data={graphData} />}
-        {!isLoading && SECTOR_DICT[userOu] === "med" && (<iframe src="https://www.google.com/maps/d/embed?mid=1N_zgOZ4dQDc_ZlfpAYPD0vmCiubvGRg&hl=it&ehbc=2E312F" width="640" height="480"></iframe>)}
+        {!isLoading && SECTOR_DICT[userOu] === "med" && (
+          <div className={`row mt-1 pb-1`}>
+            <h2 className="col-12"> Mappa dei laboratori </h2>
+            <div class="col-md-4 text-center">
+              <iframe src="https://www.google.com/maps/d/embed?mid=1N_zgOZ4dQDc_ZlfpAYPD0vmCiubvGRg&hl=it&ehbc=2E312F" width="640" height="480"></iframe>
+            </div>
+          </div>
+          )
+        }
       </ListContentRow>
     </div>
   );

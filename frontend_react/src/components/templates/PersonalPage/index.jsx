@@ -6,6 +6,8 @@ import UserInternships from "_organisms/UserInternships";
 import Modal from "_atoms/Modal";
 import styles from "./index.module.css";
 import TextButton from "_atoms/TextButton";
+import useAuth from "_/hooks/use-auth";
+import { SECTOR_DICT } from "_/common/utils";
 
 const components = {
   experiences: UserExperiences,
@@ -23,10 +25,14 @@ const PersonalPage = ({
   years,
   onDeleteHandler,
 }) => {
-  const options = [
-    { label: "Esperienze", name: "experiences", condition: userIsAuth1 },
-    { label: "Tirocini", name: "unipi-internships", condition: userIsAuth2 },
-  ];
+  const { userOu } = useAuth();
+
+  const options = SECTOR_DICT[userOu] === "med" ? [
+      { label: "Esperienze", name: "experiences", condition: userIsAuth1 },
+      { label: "Tirocini", name: "unipi-internships", condition: userIsAuth2 },
+    ] : [
+      { label: "Esperienze", name: "experiences", condition: userIsAuth1 },
+    ];
 
   const [activeComponentName, setActiveComponentName] = useState(
     to ? to : "experiences"

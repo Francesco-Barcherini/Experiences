@@ -3,6 +3,8 @@ import SubTitle from "_atoms/SubTitle";
 import SelectInput from "_atoms/SelectInput";
 import styles from "./index.module.css";
 import TextButton from "_atoms/TextButton";
+import useAuth from "_/hooks/use-auth";
+import { SECTOR_DICT } from "_/common/utils";
 
 const ActivityEditor = ({
   inputValue,
@@ -10,6 +12,8 @@ const ActivityEditor = ({
   options,
   onClickHandler,
 }) => {
+  const { userOu } = useAuth();
+
   return (
     <div className={`container-fluid ${styles["container-fluid"]}`}>
       <div className={`${styles.index}`}>
@@ -19,7 +23,7 @@ const ActivityEditor = ({
         <SelectInput
           value={inputValue}
           onChange={onInputValueChange}
-          options={options}
+          options={SECTOR_DICT[userOu] === "med" ? options : options.slice(0, -1)}
           className={styles.select}
         />
         <TextButton className="mt-1 mr-2" onClick={onClickHandler}>

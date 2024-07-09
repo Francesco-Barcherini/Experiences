@@ -49,7 +49,7 @@ const Home = ({ animated, submitDpcData, src, handleError, showDpcModal, userOu 
                   Esistono programmi annuali, come il ciclo di Orizzonti in Medicina e Biologia in cui si invitano ospiti di fama internazionale.
                   Inoltre grazie a Scuola possiamo assistere a dei congressi internazionali
                   tenuti in altre città."
-                linkText="Scopri i migliori congressi annuali a cui partecipar!"
+                linkText="Scopri i migliori congressi annuali a cui partecipare!"
                 link="esperienze"
                 params={{ exp: "congress" }}
                 url={src.congress}

@@ -23,7 +23,7 @@ const TextInput = ({
       />
       {max && (
         <div>
-          <p className="small-1">Hai rimasto {max - value.length} caratteri</p>
+          <p className="small-1">Hai ancora {max - value.length} caratteri</p>
         </div>
       )}
     </>

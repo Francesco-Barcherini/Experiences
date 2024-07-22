@@ -245,7 +245,7 @@ const ExperienceEditor = ({
             ? [
                 {
                   name: "ward",
-                  label: "Reparto",
+                  label: "Reparto/Dipartimento",
                   state: stateForm.ward,
                   inputBlurHandler: inputBlurHandler.bind(this, "ward"),
                   inputChangeHandler: inputChangeHandler.bind(this, "ward"),
@@ -409,7 +409,7 @@ const ExperienceEditor = ({
           },
           {
             name: "reviewB",
-            label: "Rapporto con i ricercatori",
+            label: "Rapporto con il personale e con la struttura",
             state: stateForm.reviewB,
             inputBlurHandler: inputBlurHandler.bind(this, "reviewB"),
             inputChangeHandler: inputChangeHandler.bind(this, "reviewB"),
@@ -419,7 +419,7 @@ const ExperienceEditor = ({
             config: {
               rows: 10,
               placeholder:
-                "Come ti sei trovato con i professori e i ricercatori?",
+                "Come ti sei trovato con i supervisori, i colleghi e i collaboratori? Quali benefit hai ricevuto (es. stipendio, alloggio, pasti)? Quali costi hai dovuto sostenere?",
               max: 3000,
             },
           },
@@ -451,7 +451,7 @@ const ExperienceEditor = ({
             config: {
               rows: 10,
               placeholder:
-                "Qualunque consiglio o suggerimento ti venga in mente",
+                "Qualunque suggerimento ti venga in mente sull'eventuale selezione, sui prerequisiti e sullo svolgimento dell'esperienza",
               max: 3000,
             },
           },

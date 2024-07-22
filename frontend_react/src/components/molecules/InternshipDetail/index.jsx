@@ -6,7 +6,7 @@ const InternshipDetail = ({ attrs, className }) => {
         <span className="display-7 bold">{attrs.institution}</span>
       </div>
       <div className="col-md-6">
-        <h4>Reparto: </h4>
+        <h4>Reparto/Dipartimento: </h4>
         <span className="bold">{attrs.ward}</span>
       </div>
     </div>

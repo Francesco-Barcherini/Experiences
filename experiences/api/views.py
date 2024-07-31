@@ -135,11 +135,6 @@ class ExperienceViewSet(viewsets.ModelViewSet):
     parser_classes = [MultipartJsonParser, ]
 
     def get_queryset(self):
-        user = self.request.user
-        sector = user.ou
-        if sector:
-            # filtro per gli utenti che hanno in ou un valore che corrisponde allo stesso settore dell'utente loggato
-            self.queryset = self.queryset.filter(author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value == SECTOR_DICT.get(sector)])
         return experience_filter(self.request.query_params, self.queryset)
 
     def perform_create(self, serializer):

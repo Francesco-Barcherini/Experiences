@@ -1,5 +1,6 @@
 from rest_framework import filters as rest_filters
 from django.db.models import Q
+from core.utils import SECTOR_DICT
 
 
 class DynamicSearchFilter(rest_filters.SearchFilter):
@@ -29,6 +30,7 @@ def experience_filter(params, qs):
     start_date_min = params.get('start_date_min')
     start_date_max = params.get('start_date_max')
     status = params.get('status')
+    sectors = params.getlist('sectors[]')
     typologies = params.getlist('typologies[]')
     countries = params.getlist('countries[]')
     regions = params.getlist('regions[]')
@@ -49,6 +51,8 @@ def experience_filter(params, qs):
             qs = qs.filter(ended_at__isnull=True)
         elif status == "off":
             qs = qs.filter(ended_at__isnull=False)
+    if is_valid_queryparam(sectors):
+        qs = qs.filter(author__user__ou__in=[key for key, value in SECTOR_DICT.items() if value in sectors])
     if is_valid_queryparam(typologies):
         objects_id = [x.id for x in qs.all() if x.type in typologies]
         qs = qs.filter(pk__in=objects_id)

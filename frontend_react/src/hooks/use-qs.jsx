@@ -48,7 +48,7 @@ const useQs = (baseEndpoint, initialFiltersValues) => {
     {
       filters: initialFiltersValues,
       ordering: null,
-      searching: { name: "", val: "" },
+      searching: { name: "__all__", val: " " },
     },
     undefined
   );

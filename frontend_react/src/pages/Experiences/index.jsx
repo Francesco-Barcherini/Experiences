@@ -11,6 +11,7 @@ import Experiences from "_templates/Experiences";
 import LinkItem from "_atoms/Link";
 
 const initialState = {
+  sectors: [],
   status: null,
   typologies: null,
   start_date_min: null,
@@ -22,7 +23,6 @@ const initialState = {
 };
 
 const searchInOptions = [
-  { value: "", label: "Disattiva" },
   { value: "__all__", label: "Tutti" },
   { value: "author__user__first_name", label: "Nome autore" },
   { value: "author__user__last_name", label: "Cognome autore" },
@@ -64,6 +64,19 @@ const ExperiencesPage = () => {
   });
 
   const filters = [
+    {
+      name: "Settore",
+      options: [
+        [ "ing", "Ingegneria" ],
+        [ "med", "Medicina" ],
+        [ "agr", "Agraria" ],
+        [ "sci", "Scienze Politiche" ],
+        [ "eco", "Economia" ],
+        [ "giu", "Giurisprudenza" ],
+      ],
+      stateName: "sectors",
+      state: filtersState.sectors,
+    },
     {
       name: "Status",
       stateName: "status",
@@ -172,6 +185,7 @@ export const loader = async () => {
   const regions = await getRegions();
   const tags = await getTags("experience");
   const graphData = await getExperienceGraphData();
+  // TODO: filtrare anche le opzioni dei filtri e i grafici
 
   document.title = "Lista delle Esperienze";
   return { types, countries, regions, tags, graphData };

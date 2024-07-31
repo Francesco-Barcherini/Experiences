@@ -109,7 +109,7 @@ const ExperienceGraphsRow = ({ data, className }) => {
 
   return (
     <div className={`row mt-1 pb-1 ${className}`}>
-      <h2 className="col-12"> Statistiche Generali </h2>
+      <h2 className="col-12"> Statistiche Generali del tuo Settore </h2>
       {options.map((option) => (
         <Graph
           className="col-md-4 text-center"

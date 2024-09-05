@@ -189,7 +189,7 @@ class ExStudentRegistrationForm(RegistrationForm):
 
     sector = forms.ChoiceField(choices=[], required=True, label='Settore')
 
-    entry_year = forms.ChoiceField(choices=entry_year_generator(6), required=True,
+    entry_year = forms.ChoiceField(choices=entry_year_generator(), required=True,
                                    label='Anno accademico della immatricolazione a Scuola')
     tutor = forms.ChoiceField(choices=[], required=True, label='Tutor')
 
@@ -203,7 +203,7 @@ class ExStudentRegistrationForm(RegistrationForm):
         self.request = kwargs.pop("request")
         super(ExStudentRegistrationForm, self).__init__(*args, **kwargs)
         self.fields['sector'].choices = [(key,key) for key in SECTORS]
-        self.fields['entry_year'].choices = entry_year_generator(6)
+        self.fields['entry_year'].choices = entry_year_generator()
         self.fields['tutor'].choices = FacultyMember.objects.list()
 
     def clean_email(self):
